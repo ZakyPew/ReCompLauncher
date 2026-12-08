@@ -158,7 +158,7 @@ KNOWN_RECOMPS: list[dict] = [
         "names": ["2ship.exe", "2s2h.exe"], "patterns": ["2ship", "2s2h"],
         "title": "The Legend of Zelda: Majora's Mask",
         "platform": "2 Ship 2 Harkinian", "search": "The Legend of Zelda: Majora's Mask",
-        "github_repo": "HarbourMasters/2ship2harkinian", "tags": ["Zelda", "N64"],
+        "github_repo": "2ship2harkinian/2ship2harkinian", "tags": ["Zelda", "N64"],
     },
     {
         "names": ["zelda64recompiled.exe", "zelda64recomp.exe", "mm.exe"],
@@ -177,7 +177,7 @@ KNOWN_RECOMPS: list[dict] = [
         "names": ["perfectdark.exe", "pd.exe"], "patterns": ["perfectdark", "perfect_dark"],
         "title": "Perfect Dark",
         "platform": "Perfect Dark (decomp port)", "search": "Perfect Dark 2000",
-        "github_repo": "fgsfdsfgs/perfect_dark", "tags": ["Rare", "N64"],
+        "github_repo": "perfect-dark-pc-port/perfect_dark", "tags": ["Rare", "N64"],
     },
     {
         "names": ["battletanxga.exe"], "patterns": ["battletanxga"],
@@ -209,11 +209,12 @@ KNOWN_RECOMPS: list[dict] = [
         # Dusk: reverse-engineered reimplementation of Twilight Princess (GameCube),
         # built on the Aurora engine. Patterns kept specific to avoid matching the
         # unrelated "DUSK" retro FPS.
-        "names": ["dusk.exe"], "patterns": ["dusk-zelda", "duskzelda", "twilitrealm"],
+        "names": ["dusklight.exe", "dusk.exe"],
+        "patterns": ["dusklight", "dusk-zelda", "duskzelda", "twilitrealm"],
         "title": "The Legend of Zelda: Twilight Princess",
-        "platform": "Dusk (decomp reimplementation)",
+        "platform": "Dusklight (decomp reimplementation)",
         "search": "The Legend of Zelda: Twilight Princess",
-        "github_repo": "JapanDoudou/dusk-zelda", "tags": ["Zelda", "GameCube", "Decomp"],
+        "github_repo": "TwilitRealm/dusklight", "tags": ["Zelda", "GameCube", "Decomp"],
     },
     {
         # zelda3: reverse-engineered reimplementation of A Link to the Past (SNES).
@@ -319,6 +320,221 @@ KNOWN_RECOMPS: list[dict] = [
         "title": "Jak and Daxter: The Precursor Legacy",
         "platform": "OpenGOAL", "search": "Jak and Daxter The Precursor Legacy",
         "github_repo": "open-goal/jak-project", "tags": ["Jak", "PS2", "Decomp"],
+    },
+    # ---- Nintendo 64 ---------------------------------------------------
+    {
+        "names": ["spaghettify.exe", "spaghettikart.exe"], "patterns": ["spaghettikart"],
+        "title": "Mario Kart 64",
+        "platform": "SpaghettiKart", "search": "Mario Kart 64",
+        "github_repo": "HarbourMasters/SpaghettiKart", "tags": ["Mario", "N64"],
+    },
+    {
+        "names": ["ghostship.exe"], "patterns": ["ghostship"],
+        "title": "Super Mario 64",
+        "platform": "Ghostship", "search": "Super Mario 64",
+        "github_repo": "HarbourMasters/Ghostship", "tags": ["Mario", "N64"],
+    },
+    {
+        "names": ["paperboat.exe"], "patterns": ["paperboat"],
+        "title": "Paper Mario",
+        "platform": "PaperBoat", "search": "Paper Mario (video game)",
+        "github_repo": "HarbourMasters/PaperBoat", "tags": ["Mario", "N64"],
+    },
+    {
+        "names": ["lighthouse.exe"], "patterns": [],
+        "title": "Banjo-Kazooie",
+        "platform": "Lighthouse", "search": "Banjo-Kazooie",
+        "github_repo": "HarbourMasters/Lighthouse", "tags": ["Rare", "N64"],
+    },
+    {
+        "names": ["dk64recompiled.exe"], "patterns": ["donkey-kong-64-recompiled", "dk64recomp"],
+        "title": "Donkey Kong 64",
+        "platform": "Donkey Kong 64: Recompiled", "search": "Donkey Kong 64",
+        "github_repo": "Rainchus/Donkey-Kong-64-Recompiled",
+        "tags": ["Rare", "N64", "Recompiled"],
+    },
+    {
+        "names": ["starfox64recompiled.exe"], "patterns": ["starfox64recomp"],
+        "title": "Star Fox 64",
+        "platform": "Starfox 64: Recompiled", "search": "Star Fox 64",
+        "github_repo": "sonicdcer/Starfox64Recomp", "tags": ["Star Fox", "N64", "Recompiled"],
+    },
+    {
+        "names": ["harvestmoon64recompiled.exe"], "patterns": ["harvestmoon64recomp"],
+        "title": "Harvest Moon 64",
+        "platform": "Harvest Moon 64: Recompiled", "search": "Harvest Moon 64",
+        "github_repo": "HarvestMoon64Recomp/HarvestMoon64Recomp",
+        "tags": ["Harvest Moon", "N64", "Recompiled"],
+    },
+    {
+        # its build may still be named Zelda64Recompiled.exe, so match the folder too
+        "names": ["megaman64recompiled.exe"], "patterns": ["megaman64recomp"],
+        "title": "Mega Man 64",
+        "platform": "Mega Man 64: Recompiled", "search": "Mega Man 64",
+        "github_repo": "MegaMan64Recomp/MegaMan64Recompiled",
+        "tags": ["Mega Man", "N64", "Recompiled"],
+    },
+    {
+        "names": ["battleship.exe"], "patterns": [],
+        "title": "Super Smash Bros.",
+        "platform": "BattleShip", "search": "Super Smash Bros. (video game)",
+        "github_repo": "JRickey/BattleShip", "tags": ["Smash", "N64"],
+    },
+    {
+        "names": ["dkr-r.exe"], "patterns": ["dkr-r"],
+        "title": "Diddy Kong Racing",
+        "platform": "DKR-R", "search": "Diddy Kong Racing",
+        "github_repo": "ThatGuyMcd/DKR-R", "tags": ["Rare", "N64"],
+    },
+    {
+        "names": ["goldeneye.exe", "ge.exe"], "patterns": ["goldeneye-recomp"],
+        "title": "GoldenEye 007",
+        "platform": "GoldenEye Recomp", "search": "GoldenEye 007 (1997 video game)",
+        "github_repo": "SunJaycy/GoldenEye-Recomp", "tags": ["Rare", "N64", "Recompiled"],
+    },
+    {
+        "names": ["conkerrecomp.exe"], "patterns": ["cbfd-recompiled", "conkerrecomp"],
+        "title": "Conker's Bad Fur Day",
+        "platform": "CBFD: Recompiled", "search": "Conker's Bad Fur Day",
+        "github_repo": "sciaschi/CBFD-Recompiled", "tags": ["Rare", "N64", "Recompiled"],
+    },
+    {
+        "names": ["lodrecomp.exe"], "patterns": ["cvlod_recomp", "lodrecomp"],
+        "title": "Castlevania: Legacy of Darkness",
+        "platform": "LoD Recomp", "search": "Castlevania: Legacy of Darkness",
+        "github_repo": "fliperama86/cvlod_recomp", "tags": ["Castlevania", "N64", "Recompiled"],
+    },
+    # ---- GameCube -------------------------------------------------------
+    {
+        "names": ["melee.exe"], "patterns": ["melee-pc", "melee-windows"],
+        "title": "Super Smash Bros. Melee",
+        "platform": "melee-pc", "search": "Super Smash Bros. Melee",
+        "github_repo": "999sian/melee-pc", "tags": ["Smash", "GameCube", "Decomp"],
+    },
+    {
+        "names": ["luigismansionrecomp.exe", "luigismansionrecompiled.exe"],
+        "patterns": ["luigismansionrecomp", "luigis-mansion-recompiled"],
+        "title": "Luigi's Mansion",
+        "platform": "Luigi's Mansion Recompiled", "search": "Luigi's Mansion",
+        "github_repo": "rob646464/luigis-mansion-recompiled",
+        "tags": ["Mario", "GameCube", "Recompiled"],
+    },
+    {
+        "names": ["bluewake.exe"], "patterns": ["bluewake"],
+        "title": "The Legend of Zelda: The Wind Waker",
+        "platform": "BlueWake", "search": "The Legend of Zelda: The Wind Waker",
+        "github_repo": "chrissotraidis/bluewake", "tags": ["Zelda", "GameCube", "Recompiled"],
+    },
+    {
+        "names": ["nookery.exe"], "patterns": ["nookery"],
+        "title": "Animal Crossing",
+        "platform": "Nookery", "search": "Animal Crossing (video game)",
+        "github_repo": "flyngmt/Nookery", "tags": ["Animal Crossing", "GameCube", "Decomp"],
+    },
+    {
+        "names": ["sms.exe"], "patterns": ["sms-launcher"],
+        "title": "Super Mario Sunshine",
+        "platform": "SMS Launcher", "search": "Super Mario Sunshine",
+        "github_repo": "chasem-dev/sms-launcher", "tags": ["Mario", "GameCube"],
+    },
+    {
+        "names": ["strikers.exe"], "patterns": [],
+        "title": "Super Mario Strikers",
+        "platform": "Strikers", "search": "Super Mario Strikers",
+        "github_repo": "new-coke/strikers", "tags": ["Mario", "GameCube"],
+    },
+    # ---- Wii / Wii U ----------------------------------------------------
+    {
+        "names": ["wiicompiled.exe"], "patterns": ["wiicompiled"],
+        "title": "Mario Kart Wii",
+        "platform": "Mario Kart WiiCompiled", "search": "Mario Kart Wii",
+        "github_repo": "patchzyy/Wiicompiled", "tags": ["Mario", "Wii", "Recompiled"],
+    },
+    {
+        "names": [], "patterns": ["nsmb-wii-recomp"],
+        "title": "New Super Mario Bros. Wii",
+        "platform": "NSMB Wii Recompiled", "search": "New Super Mario Bros. Wii",
+        "github_repo": "WitherBlitz/NSMB-Wii-Recompilation", "tags": ["Mario", "Wii", "Recompiled"],
+    },
+    {
+        "names": ["nebula.exe"], "patterns": [],
+        "title": "Super Mario Galaxy",
+        "platform": "Nebula", "search": "Super Mario Galaxy",
+        "github_repo": "keepvaibin/nebula", "tags": ["Mario", "Wii", "Recompiled"],
+    },
+    {
+        "names": ["wwhd.exe"], "patterns": ["zeldawwhdrecomp"],
+        "title": "The Legend of Zelda: The Wind Waker HD",
+        "platform": "Wind Waker HD Recomp", "search": "The Legend of Zelda: The Wind Waker HD",
+        "github_repo": "ZeldaWWHDRecomp/ZeldaWWHDRecomp", "tags": ["Zelda", "Wii U", "Recompiled"],
+    },
+    # ---- SNES / NES / Game Boy family -------------------------------------
+    {
+        "names": ["supermarioworldsnesrecomp.exe"], "patterns": ["supermarioworldrecomp"],
+        "title": "Super Mario World",
+        "platform": "Super Mario World SNES Recomp", "search": "Super Mario World",
+        "github_repo": "mstan/SuperMarioWorldRecomp", "tags": ["Mario", "SNES", "Recompiled"],
+    },
+    {
+        "names": ["smw.exe"], "patterns": [],
+        "title": "Super Mario World",
+        "platform": "smw (decomp reimplementation)", "search": "Super Mario World",
+        "github_repo": "snesrev/smw", "tags": ["Mario", "SNES", "Decomp"],
+    },
+    {
+        "names": ["supermetroidsnesrecomp.exe"], "patterns": ["supermetroidrecomp"],
+        "title": "Super Metroid",
+        "platform": "Super Metroid SNES Recomp", "search": "Super Metroid",
+        "github_repo": "mstan/SuperMetroidRecomp", "tags": ["Metroid", "SNES", "Recompiled"],
+    },
+    {
+        "names": ["starfoxsnesrecomp.exe"], "patterns": ["starfoxsnesrecomp"],
+        "title": "Star Fox",
+        "platform": "Star Fox SNES Recomp", "search": "Star Fox (1993 video game)",
+        "github_repo": "mstan/StarFoxSNESRecomp", "tags": ["Star Fox", "SNES", "Recompiled"],
+    },
+    {
+        "names": ["legendofzeldanesrecomp.exe"], "patterns": ["legendofzeldanesrecomp"],
+        "title": "The Legend of Zelda",
+        "platform": "The Legend of Zelda NES Recomp", "search": "The Legend of Zelda (video game)",
+        "github_repo": "mstan/LegendOfZeldaNESRecomp", "tags": ["Zelda", "NES", "Recompiled"],
+    },
+    {
+        "names": ["minishcaprecomp.exe"], "patterns": ["minishcaprecomp"],
+        "title": "The Legend of Zelda: The Minish Cap",
+        "platform": "Minish Cap Recomp", "search": "The Legend of Zelda: The Minish Cap",
+        "github_repo": "mstan/MinishCapRecomp", "tags": ["Zelda", "GBA", "Recompiled"],
+    },
+    {
+        "names": ["mariokartsupercircuitrecomp.exe"], "patterns": ["mariokartsupercircuitrecomp"],
+        "title": "Mario Kart: Super Circuit",
+        "platform": "Super Circuit Recomp", "search": "Mario Kart: Super Circuit",
+        "github_repo": "mstan/MarioKartSuperCircuitRecomp", "tags": ["Mario", "GBA", "Recompiled"],
+    },
+    {
+        "names": ["emeraldrecomp.exe", "emeraldrecomp"], "patterns": ["emeraldrecomp"],
+        "title": "Pokémon Emerald",
+        "platform": "Emerald Recomp", "search": "Pokémon Emerald",
+        "github_repo": "mstan/EmeraldRecomp", "tags": ["Pokémon", "GBA", "Recompiled"],
+    },
+    {
+        "names": ["fireredrecomp.exe", "leafgreenrecomp.exe"],
+        "patterns": ["fireredrecomp", "leafgreenrecomp"],
+        "title": "Pokémon FireRed & LeafGreen",
+        "platform": "FireRed & LeafGreen Recomp", "search": "Pokémon FireRed and LeafGreen",
+        "github_repo": "mstan/FireRedLeafGreenRecomp", "tags": ["Pokémon", "GBA", "Recompiled"],
+    },
+    {
+        "names": ["gen2recomped.exe"], "patterns": ["gen2recomped"],
+        "title": "Pokémon Crystal",
+        "platform": "Gen2Recomped", "search": "Pokémon Crystal",
+        "github_repo": "UNDERdecoded/Gen2Recomped", "tags": ["Pokémon", "Game Boy Color"],
+    },
+    {
+        "names": [], "patterns": ["metroidprimehuntersrecomp"],
+        "title": "Metroid Prime Hunters",
+        "platform": "Metroid Prime Hunters Recomp", "search": "Metroid Prime Hunters",
+        "github_repo": "mstan/MetroidPrimeHuntersRecomp", "tags": ["Metroid", "DS", "Recompiled"],
     },
     {
         "names": ["sm64coopdx.exe"], "patterns": ["sm64coopdx", "coopdx"],
@@ -579,10 +795,21 @@ def save_json(path: Path, data: Any) -> None:
     tmp.replace(path)
 
 
+# Projects whose GitHub repository moved: old (lowercase) -> current.
+REPO_MOVES = {
+    "harbourmasters/2ship2harkinian": "2ship2harkinian/2ship2harkinian",
+    "fgsfdsfgs/perfect_dark": "perfect-dark-pc-port/perfect_dark",
+    "japandoudou/dusk-zelda": "TwilitRealm/dusklight",
+}
+
+
 def migrate_game(g: dict) -> dict:
     """Fill in any fields added in later versions."""
     base = blank_game()
     base.update(g)
+    moved = REPO_MOVES.get(str(base.get("github_repo") or "").strip().lower())
+    if moved:
+        base["github_repo"] = moved
     # legacy key rename
     if "rawg_search" in g and not g.get("search_name"):
         base["search_name"] = g["rawg_search"]
@@ -1248,7 +1475,8 @@ RA_API = "https://retroachievements.org/API"
 RA_MEDIA = "https://media.retroachievements.org"
 
 # tag hint -> RetroAchievements console id, for auto-matching game IDs
-_RA_CONSOLES = {"N64": 2, "SNES": 3, "GameCube": 16, "PS2": 21}
+_RA_CONSOLES = {"N64": 2, "SNES": 3, "Game Boy": 4, "GBA": 5, "Game Boy Color": 6,
+                "NES": 7, "GameCube": 16, "DS": 18, "Wii": 19, "Wii U": 20, "PS2": 21}
 
 
 def _ra_norm_title(s: str) -> str:

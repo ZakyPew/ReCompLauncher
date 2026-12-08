@@ -25,7 +25,7 @@ all in one place. Built for the recomp scene.
 ## ✨ Features
 
 - **🖼 Box-art grid** — a resizable, drag-to-reorder library of cover art with a detail panel and hero banner.
-- **🪄 Auto-identify** — point it at a folder and it recognizes known recomps by their executable (`soh.exe` → *Ocarina of Time*, `2ship.exe` → *Majora's Mask*, and [15+ more](#-supported-recomps)). No manual renaming.
+- **🪄 Auto-identify** — point it at a folder and it recognizes known recomps by their executable (`soh.exe` → *Ocarina of Time*, `2ship.exe` → *Majora's Mask*, and [55+ more](#-supported-recomps)). No manual renaming.
 - **🌐 Art & info, zero setup** — pulls box art and descriptions from **Wikipedia** automatically. Optional **SteamGridDB** key for premium curated covers.
 - **⬇ Built-in download library** — browse supported recomp/decomp projects and grab the latest build directly from each project's official GitHub release, even before the game is in your local library. ROMs and original game data are never downloaded.
 - **⬆ Update checking** — checks each game's GitHub releases on launch and badges any card with an available update.
@@ -100,7 +100,7 @@ Auto-identified out of the box (the list lives in `KNOWN_RECOMPS` in [`recomplau
 | Super Mario 64 | sm64ex / sm64plus / sm64coopdx | N64 |
 | A Link to the Past | zelda3 | SNES |
 | Oracle of Ages & Oracle of Seasons | Epoch & Equinox | Game Boy Color |
-| Twilight Princess | Dusk | GameCube |
+| Twilight Princess | Dusklight | GameCube |
 | Sonic Unleashed | UnleashedRecomp | Xbox 360 |
 | Sonic 1 & 2 (2013) | RSDKv4 Decompilation | Sega |
 | Sonic CD (2011) | RSDKv3 Decompilation | Sega |
@@ -112,6 +112,39 @@ Auto-identified out of the box (the list lives in `KNOWN_RECOMPS` in [`recomplau
 | Duck Hunt | Duck Hunt NES Recomp | NES |
 | Faxanadu | Faxanadu NES Recomp | NES |
 | Tomb Raider I–III | TRX Community Edition | PC |
+| Mario Kart 64 | SpaghettiKart | N64 |
+| Super Mario 64 | Ghostship | N64 |
+| Paper Mario | PaperBoat | N64 |
+| Banjo-Kazooie | Lighthouse | N64 |
+| Donkey Kong 64 | Donkey Kong 64: Recompiled | N64 |
+| Star Fox 64 | Starfox 64: Recompiled | N64 |
+| Harvest Moon 64 | Harvest Moon 64: Recompiled | N64 |
+| Mega Man 64 | Mega Man 64: Recompiled | N64 |
+| Super Smash Bros. | BattleShip | N64 |
+| Diddy Kong Racing | DKR-R | N64 |
+| GoldenEye 007 | GoldenEye Recomp | N64 |
+| Conker's Bad Fur Day | CBFD: Recompiled | N64 |
+| Castlevania: Legacy of Darkness | LoD Recomp | N64 |
+| Super Smash Bros. Melee | melee-pc | GameCube |
+| Luigi's Mansion | Luigi's Mansion Recompiled | GameCube |
+| The Wind Waker | BlueWake | GameCube |
+| Animal Crossing | Nookery | GameCube |
+| Super Mario Sunshine | SMS Launcher | GameCube |
+| Super Mario Strikers | Strikers | GameCube |
+| Mario Kart Wii | Mario Kart WiiCompiled | Wii |
+| New Super Mario Bros. Wii | NSMB Wii Recompiled | Wii |
+| Super Mario Galaxy | Nebula | Wii |
+| The Wind Waker HD | Wind Waker HD Recomp | Wii U |
+| Super Mario World | Super Mario World SNES Recomp / smw | SNES |
+| Super Metroid | Super Metroid SNES Recomp | SNES |
+| Star Fox | Star Fox SNES Recomp | SNES |
+| The Legend of Zelda | The Legend of Zelda NES Recomp | NES |
+| The Minish Cap | Minish Cap Recomp | GBA |
+| Mario Kart: Super Circuit | Super Circuit Recomp | GBA |
+| Pokémon Emerald | Emerald Recomp | GBA |
+| Pokémon FireRed & LeafGreen | FireRed & LeafGreen Recomp | GBA |
+| Pokémon Crystal | Gen2Recomped | Game Boy Color |
+| Metroid Prime Hunters | Metroid Prime Hunters Recomp | DS |
 
 **Adding a recomp is a one-entry change** — see [CONTRIBUTING.md](CONTRIBUTING.md). PRs welcome!
 
