@@ -55,7 +55,7 @@ from PyQt6.QtWidgets import (
 # ======================================================================
 
 APP_NAME = "ReComp Launcher"
-APP_VERSION = "0.3.0"
+APP_VERSION = "0.4.0"
 REPO_URL = "https://github.com/ZakyPew/ReCompLauncher"
 SUPPORT_URL = "https://buymeacoffee.com/zikuju"
 DISCORD_URL = "https://discord.gg/QppkNN4rb3"
@@ -573,6 +573,140 @@ def _looks_like_native_binary(path: Path) -> bool:
         return False
 
 
+# ----- recomplauncher.json ---------------------------------------------
+# Many recomps ship a ``recomplauncher.json`` next to their executable: the
+# setup file of the separate RecompLauncher project (recomplauncher.com). We
+# read the parts that matter here — the name, the GitHub repo, which program
+# to start and its arguments — so a project that ships one is recognised
+# without needing an entry in KNOWN_RECOMPS.
+
+MANIFEST_NAME = "recomplauncher.json"
+_PLACEHOLDER = re.compile(r"\{[^{}]+\}")
+
+
+def _str_list(value) -> list[str]:
+    if isinstance(value, str):
+        return [value]
+    if isinstance(value, list):
+        return [v for v in value if isinstance(v, str) and v.strip()]
+    return []
+
+
+def read_manifest(folder: Path) -> dict | None:
+    """Parse ``<folder>/recomplauncher.json``; None if absent or unusable."""
+    path = Path(folder) / MANIFEST_NAME
+    try:
+        if not path.is_file() or path.stat().st_size > 2_000_000:
+            return None
+        with path.open("r", encoding="utf-8-sig") as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(data, dict) or data.get("format") != 1:
+        return None
+    start = data.get("start") if isinstance(data.get("start"), dict) else {}
+    programs = _str_list(start.get("program"))
+    if not programs:
+        return None
+    repo = data.get("repo") if isinstance(data.get("repo"), str) else ""
+    repo = repo.strip().strip("/")
+    if not re.fullmatch(r"[\w.-]+/[\w.-]+", repo):
+        repo = ""                         # only plain GitHub owner/name
+    name = data.get("name") if isinstance(data.get("name"), str) else ""
+    return {
+        "folder": Path(folder),
+        "name": name.strip(),
+        "repo": repo,
+        "programs": programs,
+        "args": _str_list(start.get("args")),
+    }
+
+
+def manifest_program_paths(manifest: dict) -> list[Path]:
+    """The manifest's programs, as paths under its folder (no escaping it)."""
+    base = manifest["folder"].resolve()
+    out = []
+    for prog in manifest["programs"]:
+        rel = prog.replace("\\", "/").lstrip("/")
+        p = (base / rel).resolve()
+        if p == base or base not in p.parents:
+            continue
+        out.append(p)
+    return out
+
+
+def manifest_launch_args(manifest: dict) -> list[str]:
+    """``start.args`` with what we can fill in, the rest left out.
+
+    ``{install}`` is the folder holding the manifest. Anything else — the
+    player's game file (``{game}``, ``{input:…}``), ``{data}`` — is not known
+    here, so that argument is dropped, along with a bare flag right before a
+    dropped value (``--rom {game}`` goes as a pair).
+    """
+    install = str(manifest["folder"])
+    out: list[str] = []
+    for arg in manifest["args"]:
+        filled = arg.replace("{install}", install)
+        if _PLACEHOLDER.search(filled):
+            if (_PLACEHOLDER.fullmatch(arg) and out and out[-1].startswith("-")
+                    and "=" not in out[-1]):
+                out.pop()
+            continue
+        out.append(filled)
+    return out
+
+
+def find_manifest_for(exe_path: str) -> dict | None:
+    """The manifest whose ``start.program`` is this executable, if any.
+
+    Looks in the executable's own folder and up to two folders above it
+    (a program may be listed as ``build/game.exe``).
+    """
+    exe = Path(exe_path)
+    try:
+        target = exe.resolve()
+    except OSError:
+        return None
+    folder = exe.parent
+    for _ in range(3):
+        manifest = read_manifest(folder)
+        if manifest and target in manifest_program_paths(manifest):
+            return manifest
+        if folder.parent == folder:
+            break
+        folder = folder.parent
+    return None
+
+
+def match_from_manifest(manifest: dict) -> dict:
+    """A KNOWN_RECOMPS-style match for a game described by its manifest.
+
+    A catalog entry for the same repo wins (curated title, tags and search
+    name); either way the manifest's launch arguments come along.
+    """
+    args = manifest_launch_args(manifest)
+    repo = manifest["repo"].lower()
+    for entry in KNOWN_RECOMPS:
+        if repo and entry.get("github_repo", "").lower() == repo:
+            return {**entry, "launch_args": args, "from_manifest": True}
+    name = manifest["name"] or manifest["folder"].name
+    return {
+        "names": [], "patterns": [],
+        "title": name, "platform": name, "search": name,
+        "github_repo": manifest["repo"], "tags": [],
+        "launch_args": args, "from_manifest": True,
+    }
+
+
+def join_args(args: list[str]) -> str:
+    """Turn an argument list into the editable args string a game stores."""
+    if not args:
+        return ""
+    if os.name == "nt":
+        return subprocess.list2cmdline(args)
+    return shlex.join(args)
+
+
 def find_game_executables(root: Path, platform: str | None = None,
                           cancelled=None) -> list[Path]:
     """Walk a folder for things that could be a game's executable.
@@ -589,6 +723,15 @@ def find_game_executables(root: Path, platform: str | None = None,
         if cancelled and cancelled():
             break
         dirnames[:] = [d for d in dirnames if not d.startswith(".")]
+        # A folder with a recomplauncher.json says which program is the game:
+        # list that one, and nothing else from that game's folder tree.
+        manifest = read_manifest(Path(dirpath)) if MANIFEST_NAME in filenames else None
+        if manifest:
+            listed = [p for p in manifest_program_paths(manifest) if p.is_file()]
+            if listed:
+                found.append(_pick_program(listed, platform))
+                dirnames[:] = []
+                continue
         for filename in filenames:
             p = Path(dirpath) / filename
             lower = filename.lower()
@@ -602,8 +745,26 @@ def find_game_executables(root: Path, platform: str | None = None,
     return sorted(found)
 
 
+def _pick_program(paths: list[Path], platform: str) -> Path:
+    """Of a manifest's programs found on disk, the one for this OS."""
+    def fits(p: Path) -> bool:
+        suffix = p.suffix.lower()
+        if platform == "win32":
+            return suffix == ".exe"
+        return suffix != ".exe"
+    return next((p for p in paths if fits(p)), paths[0])
+
+
 def identify_exe(exe_path: str) -> dict | None:
-    """Return the matching KNOWN_RECOMPS entry for an executable, or None."""
+    """Return the matching KNOWN_RECOMPS entry for an executable, or None.
+
+    A ``recomplauncher.json`` that lists this executable is checked first: it
+    names the project's repo, which settles cases an exe name can't (two
+    recomps whose builds share a name).
+    """
+    manifest = find_manifest_for(exe_path)
+    if manifest:
+        return match_from_manifest(manifest)
     p = Path(exe_path)
     name = p.name.lower()
     stem = p.stem.lower()
@@ -2825,6 +2986,8 @@ class ScanDialog(QDialog):
                 recognized += 1
                 name = match["title"]
                 label = f"✓  {match['title']}   ·   {match['platform']}   —   {p.name}"
+                if match.get("from_manifest"):
+                    label += "   (from recomplauncher.json)"
             else:
                 # heuristic name: prefer parent folder name, else exe stem
                 name = p.parent.name if p.parent != root else p.stem
@@ -3539,6 +3702,8 @@ class LauncherWindow(QMainWindow):
         g["search_name"] = match["search"]
         g["github_repo"] = match.get("github_repo", "")
         g["tags"] = list(match.get("tags", []))
+        if match.get("launch_args") and not g.get("args"):
+            g["args"] = join_args(match["launch_args"])
 
     def scan_folder(self):
         dlg = ScanDialog(self)

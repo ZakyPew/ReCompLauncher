@@ -25,7 +25,7 @@ all in one place. Built for the recomp scene.
 ## ✨ Features
 
 - **🖼 Box-art grid** — a resizable, drag-to-reorder library of cover art with a detail panel and hero banner.
-- **🪄 Auto-identify** — point it at a folder and it recognizes known recomps by their executable (`soh.exe` → *Ocarina of Time*, `2ship.exe` → *Majora's Mask*, and [55+ more](#-supported-recomps)). No manual renaming.
+- **🪄 Auto-identify** — point it at a folder and it recognizes known recomps by their executable (`soh.exe` → *Ocarina of Time*, `2ship.exe` → *Majora's Mask*, and [55+ more](#-supported-recomps)). No manual renaming. Projects that ship a `recomplauncher.json` setup file are recognised automatically too, catalog entry or not.
 - **🌐 Art & info, zero setup** — pulls box art and descriptions from **Wikipedia** automatically. Optional **SteamGridDB** key for premium curated covers.
 - **⬇ Built-in download library** — browse supported recomp/decomp projects and grab the latest build directly from each project's official GitHub release, even before the game is in your local library. ROMs and original game data are never downloaded.
 - **⬆ Update checking** — checks each game's GitHub releases on launch and badges any card with an available update.
@@ -147,6 +147,13 @@ Auto-identified out of the box (the list lives in `KNOWN_RECOMPS` in [`recomplau
 | Metroid Prime Hunters | Metroid Prime Hunters Recomp | DS |
 
 **Adding a recomp is a one-entry change** — see [CONTRIBUTING.md](CONTRIBUTING.md). PRs welcome!
+
+**Not on the list?** Many recomps ship a `recomplauncher.json` next to their executable (the
+setup file used by [RecompLauncher](https://recomplauncher.com), a separate project). When a
+scanned folder has one, ReComp Launcher reads the game's name, GitHub repo, which program to
+start and its launch options from it, so the game is recognised and gets update checks without a
+catalog entry. Options that need your game file (a ROM or disc path) are left out; add them under
+**Edit → Arguments** if the game asks for them.
 
 ---
 
